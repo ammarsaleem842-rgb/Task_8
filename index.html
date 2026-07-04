@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-700 py-10 px-5">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center text-white mb-12">
+      <h1 class="text-5xl font-bold mb-3">📚 Student Registration</h1>
+      <p class="text-base opacity-90">Register students and manage their course information efficiently</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+
+      <div class="bg-white rounded-2xl p-10 shadow-2xl">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-8">Register Student</h2>
+
+        <div id="successMessage"
+          class="hidden bg-green-100 text-green-700 px-4 py-3 rounded-lg mb-5 border-l-4 border-green-500 font-medium animate-slide-down">
+          ✓ Student registered successfully!
+        </div>
+
+        <form id="registrationForm" novalidate onsubmit="data(event)">
+
+          <div class="mb-6">
+            <label for="fullName" class="block text-gray-700 font-semibold text-sm uppercase tracking-wide mb-2">Full
+              Name</label>
+            <div class="relative">
+              <input type="text" id="fullName" name="fullName" placeholder="John Doe"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base transition-all duration-300 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+              <span id="fullNameIcon" class="hidden absolute right-3 top-3 text-2xl">❌</span>
+            </div>
+            <div id="fullNameError" class="hidden text-red-600 text-sm mt-2 font-medium">⚠️ Please enter a valid full
+              name</div>
+          </div>
+
+          <div class="mb-6">
+            <label for="email" class="block text-gray-700 font-semibold text-sm uppercase tracking-wide mb-2">Email
+              Address</label>
+            <div class="relative">
+              <input type="email" id="email" name="email" placeholder="john@example.com"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base transition-all duration-300 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+              <span id="emailIcon" class="hidden absolute right-3 top-3 text-2xl">❌</span>
+            </div>
+            <div id="emailError" class="hidden text-red-600 text-sm mt-2 font-medium">⚠️ Please enter a valid email
+              address</div>
+          </div>
+
+          <div class="mb-6">
+            <label for="phone" class="block text-gray-700 font-semibold text-sm uppercase tracking-wide mb-2">Phone
+              Number</label>
+            <div class="relative">
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base transition-all duration-300 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+              <span id="phoneIcon" class="hidden absolute right-3 top-3 text-2xl">❌</span>
+            </div>
+            <div id="phoneError" class="hidden text-red-600 text-sm mt-2 font-medium">⚠️ Please enter a valid phone
+              number</div>
+          </div>
+
+          <div class="mb-6">
+            <label for="courseName"
+              class="block text-gray-700 font-semibold text-sm uppercase tracking-wide mb-2">Course Name</label>
+            <div class="relative">
+              <input type="text" id="courseName" name="courseName" placeholder="e.g., Advanced JavaScript"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-base transition-all duration-300 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+              <span id="courseNameIcon" class="hidden absolute right-3 top-3 text-2xl">❌</span>
+            </div>
+            <div id="courseNameError" class="hidden text-red-600 text-sm mt-2 font-medium">⚠️ Please enter a course name
+            </div>
+          </div>
+
+          <button type="submit"
+            class="btn-submit w-full py-3 bg-gradient-to-r from-indigo-500 to-purple-700 text-white font-semibold rounded-lg cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0">
+            Register Student
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl p-10 shadow-2xl">
+        <h2 class="text-3xl font-semibold text-gray-800 mb-8">Registered Students</h2>
+        <div id="tableContainer"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
